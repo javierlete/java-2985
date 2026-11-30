@@ -1,12 +1,18 @@
 package com.ipartek.formacion.spring.stan.pruebas;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort.Direction;
 import org.springframework.stereotype.Component;
 
+import com.ipartek.formacion.spring.stan.entidades.Juego;
 import com.ipartek.formacion.spring.stan.entidades.Rol;
 import com.ipartek.formacion.spring.stan.entidades.Usuario;
+import com.ipartek.formacion.spring.stan.repositorios.JuegoRepository;
 import com.ipartek.formacion.spring.stan.repositorios.RolRepository;
 import com.ipartek.formacion.spring.stan.repositorios.UsuarioRepository;
 
@@ -18,6 +24,7 @@ import lombok.RequiredArgsConstructor;
 public class RepositoriosPrueba implements CommandLineRunner {
 	private final RolRepository rolRepository;
 	private final UsuarioRepository usuarioRepository;
+	private final JuegoRepository juegoRepository;
 
 	@Override
 	public void run(String... args) throws Exception {
@@ -49,6 +56,17 @@ public class RepositoriosPrueba implements CommandLineRunner {
 		}
 		
 		System.out.println(usuarioRepository.findByEmail("usuario3@email.net"));
+		
+		for (int i = 1; i <= 100; i++) {
+			juegoRepository.save(
+					Juego.builder().nombre("juego" + i).precio(new BigDecimal(i % 10)).build());
+		}
+		
+		Page<Juego> pagina = juegoRepository.findAll(PageRequest.of(2, 10, Direction.DESC, "precio"));
+		
+		for(Juego juego: pagina) {
+			System.out.println(juego);
+		}
 	}
 
 }
