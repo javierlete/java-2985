@@ -44,9 +44,11 @@ public class RepositoriosPrueba implements CommandLineRunner {
 
 		System.out.println("MOSTRANDO USUARIOS");
 
-		for (Usuario usuario : usuarioRepository.findAll()) {
+		for (Usuario usuario : usuarioRepository.buscarTodos()) { //.findAll()) {
 			System.out.println(usuario);
 		}
+		
+		System.out.println(usuarioRepository.findByEmail("usuario3@email.net"));
 	}
 
 }
