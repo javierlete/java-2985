@@ -15,4 +15,6 @@ public interface JuegoRepository extends CrudRepository<Juego, Long>, PagingAndS
 	
 	@RestResource(path = "findByNombreContainsPaginado", rel = "findByNombreContainsPaginado")
 	Page<Juego> findByNombreContains(String nombre, Pageable pageable);
+	
+	Page<Juego> findByGenerosId(Long generoId, Pageable pageable);
 }
