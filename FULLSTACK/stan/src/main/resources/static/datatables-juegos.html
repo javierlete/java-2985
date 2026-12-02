@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+
+<link rel="stylesheet"
+	href="https://cdn.datatables.net/3.1.6/css/dataTables.dataTables.min.css">
+
+</head>
+<body>
+
+	<table id="example" class="display">
+		<thead>
+			<tr>
+				<th>Nombre</th>
+				<th>Precio</th>
+			</tr>
+		</thead>
+
+		<tfoot>
+			<tr>
+				<th>Nombre</th>
+				<th>Precio</th>
+			</tr>
+		</tfoot>
+	</table>
+
+	<script src="https://cdn.datatables.net/3.1.6/js/dataTables.min.js"></script>
+
+	<script>
+		new DataTable('#example', {
+			ajax : {
+				url : 'http://localhost:8080/api/v1/juegos?size=2000000000',
+				dataSrc : '_embedded.juegos'
+			},
+			columns : [ {
+				data : 'nombre'
+			}, {
+				data : 'precio'
+			} ]
+		});
+	</script>
+
+</body>
+</html>
