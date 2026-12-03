@@ -1,8 +1,8 @@
+const URL_JUEGOS = 'http://localhost:8080/api/v2/juegos';
+
 const tbody = document.querySelector('tbody');
 
-await listar('http://localhost:8080/api/v2/juegos?tamanio=1000');
-
-async function listar(url) {
+globalThis.listar = async url => {
     const respuesta = await fetch(url);
     const resultado = await respuesta.json();
 
@@ -33,6 +33,12 @@ globalThis.editar = id => {
 	alert('EDITAR ' + id);
 }
 
-globalThis.borrar = id => {
-	alert('BORRAR ' + id);
+globalThis.borrar = async id => {
+	const respuesta = await fetch(`${URL_JUEGOS}/${id}`, { method: 'DELETE' });
+	
+	console.log(respuesta);
+	
+	listar(URL_JUEGOS);
 }
+
+await globalThis.listar(URL_JUEGOS + '?tamanio=1000');
