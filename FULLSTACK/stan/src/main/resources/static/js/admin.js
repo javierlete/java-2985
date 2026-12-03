@@ -1,6 +1,9 @@
 const URL_JUEGOS = 'http://localhost:8080/api/v2/juegos';
 
 const tbody = document.querySelector('tbody');
+const form = document.querySelector('form');
+
+form.style.display = 'none';
 
 globalThis.listar = async url => {
     const respuesta = await fetch(url);
@@ -26,11 +29,11 @@ globalThis.listar = async url => {
 }
 
 globalThis.insertar = () => {
-	alert('INSERTAR');
+	form.style.display = null;
 }
 
 globalThis.editar = id => {
-	alert('EDITAR ' + id);
+	insertar();
 }
 
 globalThis.borrar = async id => {
