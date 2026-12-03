@@ -3,8 +3,9 @@ package com.ipartek.formacion.spring.stan.entidades;
 import java.math.BigDecimal;
 import java.util.Set;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -19,6 +20,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
+import lombok.ToString;
 
 @Data
 @AllArgsConstructor
@@ -40,7 +42,9 @@ public class Juego {
 	@PositiveOrZero
 	private BigDecimal precio;
 
+	@JsonIgnore
+	@ToString.Exclude
 	@EqualsAndHashCode.Exclude
-	@ManyToMany(fetch = FetchType.EAGER)
+	@ManyToMany // (fetch = FetchType.EAGER)
 	private Set<Genero> generos;
 }

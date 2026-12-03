@@ -1,21 +1,13 @@
-let vinculos;
-
 const tbody = document.querySelector('tbody');
 
-await listar('http://localhost:8080/api/v1/juegos?size=2000000000');
+await listar('http://localhost:8080/api/v2/juegos?tamanio=1000');
 
 async function listar(url) {
     const respuesta = await fetch(url);
     const resultado = await respuesta.json();
 
-    const pagina = resultado.page;
-    const juegos = resultado._embedded.juegos;
-
-    vinculos = resultado._links;
-
-    console.log(pagina);
-    console.log(vinculos);
-
+	const juegos = resultado.content;
+	
     tbody.innerHTML = '';
 
     for (const juego of juegos) {
@@ -25,10 +17,22 @@ async function listar(url) {
 			<td>${juego.nombre}</td>
 			<td>${juego.precio}</td>
 			<td>
-				<a href="#">Editar</a>
-				<a href="#">Borrar</a>
+				<a href="javascript:editar(${juego.id})">Editar</a>
+				<a href="javascript:borrar(${juego.id})">Borrar</a>
 			</td>`;
 
         tbody.appendChild(tr);
     }
+}
+
+globalThis.insertar = () => {
+	alert('INSERTAR');
+}
+
+globalThis.editar = id => {
+	alert('EDITAR ' + id);
+}
+
+globalThis.borrar = id => {
+	alert('BORRAR ' + id);
 }
