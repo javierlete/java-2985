@@ -34,25 +34,25 @@ public class RepositoriosPrueba implements CommandLineRunner {
 
 	@Override
 	public void run(String... args) throws Exception {
-		Rol admin = Rol.builder().nombre("ADMIN").build();
-		Rol user = Rol.builder().nombre("USER").build();
-		Rol escritor = Rol.builder().nombre("WRITER").build();
+		Rol admin = Rol.builder().nombre("ADMINISTRADOR").build();
+		Rol user = Rol.builder().nombre("USUARIO").build();
+		Rol escritor = Rol.builder().nombre("ESCRITOR").build();
 
 		rolRepository.saveAll(List.of(admin, user, escritor));
 
-		Usuario javier = Usuario.builder().email("javier@email.net").password("javier").rol(admin).build();
+		Usuario javier = Usuario.builder().email("javier@email.net").password("{noop}javier").rol(admin).build();
 		usuarioRepository.save(javier);
 
-		Usuario miguel = Usuario.builder().email("miguel@email.net").password("miguel").rol(escritor).build();
+		Usuario miguel = Usuario.builder().email("miguel@email.net").password("{noop}miguel").rol(escritor).build();
 		usuarioRepository.save(miguel);
 
-		Usuario pepe = Usuario.builder().email("pepe@email.net").password("pepe").rol(Rol.builder().id(2L).build())
+		Usuario pepe = Usuario.builder().email("pepe@email.net").password("{noop}pepe").rol(Rol.builder().id(2L).build())
 				.build();
 		usuarioRepository.save(pepe);
 
 		for (int i = 1; i <= 10; i++) {
 			usuarioRepository.save(
-					Usuario.builder().email("usuario" + i + "@email.net").password("usuario" + i).rol(user).build());
+					Usuario.builder().email("usuario" + i + "@email.net").password("{noop}usuario" + i).rol(user).build());
 		}
 
 		System.out.println("MOSTRANDO USUARIOS");

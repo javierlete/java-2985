@@ -17,7 +17,17 @@ class WebSecurityConfig {
 	// AUTENTICACIÓN
 	@Bean
 	UserDetailsService userDetailsService(DataSource dataSource) {
-		return new JdbcUserDetailsManager(dataSource);
+		JdbcUserDetailsManager jdbc = new JdbcUserDetailsManager(dataSource);
+		
+		jdbc.setUsersByUsernameQuery("SELECT email, password, activo FROM usuarios WHERE email = ?");
+		jdbc.setAuthoritiesByUsernameQuery("""
+				select u.email, CONCAT('ROLE_', r.nombre) 
+				from usuarios u
+				join roles r on u.rol_id = r.id
+				where email = ?
+				""");
+		
+		return jdbc;
 	}
 	
 	// AUTORIZACIÓN
