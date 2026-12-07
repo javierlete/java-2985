@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html th:fragment="plantilla (titulo, contenido)" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:replace="${titulo}">STAN</title>
+</head>
+<body>
+    <h1>STAN</h1>
+    
+    <ul>
+    	<li><a th:href="@{/}" href="/index.html">Listado</a></li>
+    	<li><a th:href="@{/admin}" href="/admin/index.html">Administración</a></li>
+    </ul>
+    
+    <div th:replace="${contenido}">
+        <p>CONTENIDO</p>
+    </div>
+    <footer>
+        &copy;2026 Javier Lete
+    </footer>
+</body>
+</html>
