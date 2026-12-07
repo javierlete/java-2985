@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html th:fragment="plantilla (titulo, contenido)" xmlns:th="http://www.thymeleaf.org">
+<html th:fragment="plantilla (titulo, contenido)" xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
 <head>
     <title th:replace="${titulo}">STAN</title>
 </head>
@@ -8,9 +8,11 @@
     
     <ul>
     	<li><a th:href="@{/}" href="/index.html">Listado</a></li>
-    	<li><a th:href="@{/admin}" href="/admin/index.html">Administración</a></li>
-    	<li><a th:href="@{/login}" href="#">Inicio sesión</a></li>
-    	<li><a th:href="@{/logout}" href="#">Cerrar sesión</a></li>
+    	<li sec:authorize="isAuthenticated()" sec:authentication="name"></li>
+    	<li sec:authorize="isAuthenticated()" sec:authentication="authorities"></li>
+    	<li sec:authorize="hasRole('ROLE_ADMINISTRADOR')"><a th:href="@{/admin}" href="/admin/index.html">Administración</a></li>
+    	<li sec:authorize="!isAuthenticated()"><a th:href="@{/login}" href="#">Inicio sesión</a></li>
+    	<li sec:authorize="isAuthenticated()"><a th:href="@{/logout}" href="#">Cerrar sesión</a></li>
     </ul>
     
     <div th:replace="${contenido}">
