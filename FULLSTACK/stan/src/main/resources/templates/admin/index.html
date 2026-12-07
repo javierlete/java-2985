@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>STAN</title>
+</head>
+<body>
+
+<h1>STAN</h1>
+
+<table>
+	<tbody>
+		<tr th:each="juego: ${juegos}">
+			<th th:text="${juego.id}">1</th>
+			<td th:text="${juego.nombre}">GTA VI</td>
+			<td th:text="${juego.precio}">56,78€</td>
+		</tr>
+	</tbody>
+</table>
+
+</body>
+</html>
