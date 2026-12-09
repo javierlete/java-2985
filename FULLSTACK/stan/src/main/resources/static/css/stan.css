@@ -1,0 +1,9 @@
+@charset "UTF-8";
+
+.error {
+	color: darkred;
+}
+
+.correcto {
+	color: darkgreen;
+}

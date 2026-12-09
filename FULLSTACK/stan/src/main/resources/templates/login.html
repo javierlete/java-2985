@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html th:replace="~{_global :: plantilla(~{::title}, ~{::main})}"
+	xmlns:th="https://www.thymeleaf.org">
+<title>STAN</title>
+<main>
+	<h2>Login</h2>
+
+	<p class="error" th:if="${param.error}">Error en el inicio de sesión</p>
+	<p class="correcto" th:if="${param.logout}">Cierre de sesión correcto</p>
+
+	<form th:action="@{/login}" th:method="post">
+		<input type="email" name="username" placeholder="Email">
+		<input type="password" name="password" placeholder="Contraseña">
+		
+		<button>Iniciar sesión</button>
+	</form>
+
+</main>
+</html>

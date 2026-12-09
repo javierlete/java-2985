@@ -21,4 +21,9 @@ public class IndexController {
 		modelo.addAttribute("juegos", juegoRepository.findAll());
 		return "index";
 	}
+	
+	@GetMapping("login")
+	public String login() {
+		return "login";
+	}
 }
