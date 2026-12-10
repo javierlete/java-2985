@@ -1,35 +1,32 @@
 package com.ipartek.formacion.spring.stan.config;
 
-import javax.sql.DataSource;
-
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.LogoutConfigurer;
 import org.springframework.security.core.userdetails.UserDetailsService;
-import org.springframework.security.provisioning.JdbcUserDetailsManager;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.web.SecurityFilterChain;
+
+import com.ipartek.formacion.spring.stan.entidades.Usuario;
+import com.ipartek.formacion.spring.stan.repositorios.UsuarioRepository;
 
 @Configuration
 @EnableWebSecurity
 class WebSecurityConfig {
 	// AUTENTICACIÓN
 	@Bean
-	UserDetailsService userDetailsService(DataSource dataSource) {
-		JdbcUserDetailsManager jdbc = new JdbcUserDetailsManager(dataSource);
-		
-		jdbc.setUsersByUsernameQuery("SELECT email, password, activo FROM usuarios WHERE email = ?");
-		jdbc.setAuthoritiesByUsernameQuery("""
-				select u.email, CONCAT('ROLE_', r.nombre) 
-				from usuarios u
-				join roles r on u.rol_id = r.id
-				where email = ?
-				""");
-		
-		return jdbc;
+	UserDetailsService userDetailsService(UsuarioRepository usuarioRepository) {
+		return email -> {
+			Usuario usuario = usuarioRepository.findByEmail(email)
+					.orElseThrow(() -> new UsernameNotFoundException(email));
+			
+			return UsuarioLogin.builder().email(usuario.getEmail()).password(usuario.getPassword())
+					.rol(usuario.getRol()).build();
+		};
 	}
-	
+
 	// AUTORIZACIÓN
 	@Bean
 	SecurityFilterChain securityFilterChain(HttpSecurity http) {
@@ -48,7 +45,5 @@ class WebSecurityConfig {
 
 		return http.build();
 	}
-
-	
 
 }
