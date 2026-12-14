@@ -12,9 +12,10 @@
 	<ul>
 		<li><a th:href="@{/}" href="/index.html">Listado</a></li>
 		<li sec:authorize="isAuthenticated()" sec:authentication="name"></li>
-		<li sec:authorize="isAuthenticated()" sec:authentication="principal.rol.nombre"></li>
+		<li sec:authorize="isAuthenticated()"
+			sec:authentication="principal.rol.nombre"></li>
 		<li sec:authorize="isAuthenticated()" sec:authentication="authorities"></li>
-		<li sec:authorize="hasRole('ROLE_ADMINISTRADOR')"><a
+		<li sec:authorize="hasRole('ADMINISTRADOR')"><a
 			th:href="@{/admin}" href="/admin/index.html">Administración</a></li>
 		<li sec:authorize="!isAuthenticated()"><a th:href="@{/login}"
 			href="#">Inicio sesión</a></li>
