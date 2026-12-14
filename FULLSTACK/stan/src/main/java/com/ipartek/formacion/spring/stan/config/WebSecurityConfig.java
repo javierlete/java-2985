@@ -2,6 +2,7 @@ package com.ipartek.formacion.spring.stan.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.LogoutConfigurer;
@@ -21,7 +22,7 @@ class WebSecurityConfig {
 		return email -> {
 			Usuario usuario = usuarioRepository.findByEmail(email)
 					.orElseThrow(() -> new UsernameNotFoundException(email));
-			
+
 			return UsuarioLogin.builder().email(usuario.getEmail()).password(usuario.getPassword())
 					.rol(usuario.getRol()).build();
 		};
@@ -32,10 +33,21 @@ class WebSecurityConfig {
 	SecurityFilterChain securityFilterChain(HttpSecurity http) {
 		// @formatter:off
 		http
+			.csrf(csrf -> csrf.disable())
+//	        .sessionManagement(session ->
+//	            session.sessionCreationPolicy(
+//	                SessionCreationPolicy.STATELESS
+//	            )
+//	        )
 			.authorizeHttpRequests((requests) -> requests
 				.requestMatchers("/admin/**").hasRole("ADMINISTRADOR")
+				.requestMatchers("/api/v2/auth/**").permitAll()
+				.requestMatchers("/api/**").authenticated()
 				.anyRequest().permitAll()
 			)
+		    .oauth2ResourceServer(oauth2 ->
+            	oauth2.jwt(Customizer.withDefaults())
+		    )
 			.formLogin((form) -> form
 				.loginPage("/login")
 				.permitAll()

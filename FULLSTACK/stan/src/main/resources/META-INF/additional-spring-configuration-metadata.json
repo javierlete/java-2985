@@ -1,0 +1,5 @@
+{"properties": [{
+  "name": "jwt.secret",
+  "type": "java.lang.String",
+  "description": "El secreto para JWT. Creado con: openssl rand -base64 32 (Git Bash)"
+}]}
