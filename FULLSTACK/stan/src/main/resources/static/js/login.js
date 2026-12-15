@@ -1,3 +1,5 @@
+import { setToken } from './token.js';
+
 const AUTH_URL = 'http://localhost:8080/api/v2/auth/token';
 const AUTH_METODO = 'POST';
 
@@ -34,7 +36,7 @@ form.addEventListener('submit', async e => {
 
     const token = objetoToken.token;
 
-    sessionStorage.setItem('token', token);
+    setToken(token);
 
     console.log(token);
 

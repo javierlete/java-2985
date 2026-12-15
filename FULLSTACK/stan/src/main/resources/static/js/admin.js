@@ -1,14 +1,20 @@
+import { getToken, getEmail } from './token.js';
+
 const URL_JUEGOS = 'http://localhost:8080/api/v2/juegos';
 
 const tbody = document.querySelector('tbody');
 const form = document.querySelector('form');
+
+const usuario = document.querySelector('#usuario');
+
+usuario.textContent = getEmail();
 
 form.style.display = 'none';
 
 globalThis.listar = async url => {
     const respuesta = await fetch(url, {
         headers: {
-            Authorization: 'Bearer ' + sessionStorage.getItem('token')
+            Authorization: 'Bearer ' + getToken()
         }
     });
 
