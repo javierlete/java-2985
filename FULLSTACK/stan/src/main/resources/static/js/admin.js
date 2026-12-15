@@ -6,11 +6,21 @@ const form = document.querySelector('form');
 form.style.display = 'none';
 
 globalThis.listar = async url => {
-    const respuesta = await fetch(url);
+    const respuesta = await fetch(url, {
+        headers: {
+            Authorization: 'Bearer ' + sessionStorage.getItem('token')
+        }
+    });
+
+    if (respuesta.status === 401) {
+        location.href = 'login.html';
+        return;
+    }
+
     const resultado = await respuesta.json();
 
-	const juegos = resultado.content;
-	
+    const juegos = resultado.content;
+
     tbody.innerHTML = '';
 
     for (const juego of juegos) {
@@ -29,19 +39,19 @@ globalThis.listar = async url => {
 }
 
 globalThis.insertar = () => {
-	form.style.display = null;
+    form.style.display = null;
 }
 
 globalThis.editar = id => {
-	insertar();
+    insertar();
 }
 
 globalThis.borrar = async id => {
-	const respuesta = await fetch(`${URL_JUEGOS}/${id}`, { method: 'DELETE' });
-	
-	console.log(respuesta);
-	
-	listar(URL_JUEGOS);
+    const respuesta = await fetch(`${URL_JUEGOS}/${id}`, { method: 'DELETE' });
+
+    console.log(respuesta);
+
+    listar(URL_JUEGOS);
 }
 
 await globalThis.listar(URL_JUEGOS + '?tamanio=1000');
