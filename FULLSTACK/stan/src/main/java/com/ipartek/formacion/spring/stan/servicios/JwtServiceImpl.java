@@ -1,8 +1,10 @@
 package com.ipartek.formacion.spring.stan.servicios;
 
 import java.time.Instant;
+import java.util.List;
 
 import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.oauth2.jwt.JwsHeader;
 import org.springframework.security.oauth2.jwt.JwtClaimsSet;
 import org.springframework.security.oauth2.jwt.JwtEncoder;
@@ -18,11 +20,14 @@ public class JwtServiceImpl implements JwtService {
 	private final JwtEncoder jwtEncoder;
 
 	@Override
-	public String generateToken(String username) {
+	public String generateToken(Authentication authentication) {
 
 		Instant now = Instant.now();
+		List<String> authorities = authentication.getAuthorities().stream()
+				.map(authority -> authority.getAuthority()).toList();
 
-		JwtClaimsSet claims = JwtClaimsSet.builder().issuer("stan").subject(username).issuedAt(now)
+		JwtClaimsSet claims = JwtClaimsSet.builder().issuer("stan").subject(authentication.getName())
+				.claim("authorities", authorities).issuedAt(now)
 				.expiresAt(now.plusSeconds(3600)).build();
 
 		JwsHeader header = JwsHeader.with(MacAlgorithm.HS256).build();

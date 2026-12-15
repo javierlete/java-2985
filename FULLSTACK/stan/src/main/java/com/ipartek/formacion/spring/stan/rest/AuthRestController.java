@@ -33,7 +33,7 @@ public class AuthRestController {
 		Authentication authentication = authenticationManager
 				.authenticate(new UsernamePasswordAuthenticationToken(username, password));
 
-		String token = jwtService.generateToken(authentication.getName());
+		String token = jwtService.generateToken(authentication);
 
 		return Map.of("token", token);
 	}

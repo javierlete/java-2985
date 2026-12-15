@@ -1,7 +1,9 @@
 package com.ipartek.formacion.spring.stan.servicios;
 
+import org.springframework.security.core.Authentication;
+
 public interface JwtService {
 
-	String generateToken(String username);
+	String generateToken(Authentication authentication);
 
 }
