@@ -1,6 +1,6 @@
 import { getToken, getEmail } from './token.js';
 
-const URL_JUEGOS = 'http://localhost:8080/api/v2/juegos';
+const URL_JUEGOS = 'http://localhost:8080/api/v2/admin/juegos';
 
 const tbody = document.querySelector('tbody');
 const form = document.querySelector('form');
