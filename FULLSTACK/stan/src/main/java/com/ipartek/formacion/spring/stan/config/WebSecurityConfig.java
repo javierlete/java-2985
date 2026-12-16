@@ -24,7 +24,7 @@ class WebSecurityConfig {
 			Usuario usuario = usuarioRepository.findByEmail(email)
 					.orElseThrow(() -> new UsernameNotFoundException(email));
 
-			return UsuarioLogin.builder().email(usuario.getEmail()).password(usuario.getPassword())
+			return UsuarioLogin.builder().nombre(usuario.getNombre()).email(usuario.getEmail()).password(usuario.getPassword())
 					.rol(usuario.getRol()).build();
 		};
 	}

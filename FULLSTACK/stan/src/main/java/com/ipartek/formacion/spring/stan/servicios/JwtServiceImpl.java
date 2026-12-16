@@ -3,13 +3,15 @@ package com.ipartek.formacion.spring.stan.servicios;
 import java.time.Instant;
 import java.util.List;
 
-import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
 import org.springframework.security.oauth2.jwt.JwsHeader;
 import org.springframework.security.oauth2.jwt.JwtClaimsSet;
 import org.springframework.security.oauth2.jwt.JwtEncoder;
 import org.springframework.security.oauth2.jwt.JwtEncoderParameters;
 import org.springframework.stereotype.Service;
+
+import com.ipartek.formacion.spring.stan.config.UsuarioLogin;
 
 import lombok.RequiredArgsConstructor;
 
@@ -23,11 +25,12 @@ public class JwtServiceImpl implements JwtService {
 	public String generateToken(Authentication authentication) {
 
 		Instant now = Instant.now();
-		List<String> authorities = authentication.getAuthorities().stream()
-				.map(authority -> authority.getAuthority()).toList();
+		List<String> authorities = authentication.getAuthorities().stream().map(authority -> authority.getAuthority())
+				.toList();
 
 		JwtClaimsSet claims = JwtClaimsSet.builder().issuer("stan").subject(authentication.getName())
-				.claim("authorities", authorities).issuedAt(now)
+				.claim("authorities", authorities)
+				.claim("nombre", ((UsuarioLogin) authentication.getPrincipal()).getNombre()).issuedAt(now)
 				.expiresAt(now.plusSeconds(3600)).build();
 
 		JwsHeader header = JwsHeader.with(MacAlgorithm.HS256).build();
