@@ -7,7 +7,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class PasswordEncoderPrueba implements CommandLineRunner {
 	
-	private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder(17);
+	private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder(10);
 	
 	@Override
 	public void run(String... args) throws Exception {
