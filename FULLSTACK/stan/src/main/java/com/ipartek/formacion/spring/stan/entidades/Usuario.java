@@ -36,6 +36,10 @@ public class Usuario {
 	@ManyToOne
 	private Rol rol;
 	
+	@NotBlank
+	@Size(max = 25)
+	private String nombre;
+	
 	@Email
 	@NotBlank
 	@Size(max = 255)
