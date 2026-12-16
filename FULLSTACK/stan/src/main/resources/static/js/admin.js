@@ -1,4 +1,4 @@
-import { getToken, getEmail } from './token.js';
+import { getToken, getNombre } from './token.js';
 
 const URL_JUEGOS = 'http://localhost:8080/api/v2/admin/juegos';
 
@@ -7,7 +7,7 @@ const form = document.querySelector('form');
 
 const usuario = document.querySelector('#usuario');
 
-usuario.textContent = getEmail();
+usuario.textContent = getNombre();
 
 form.style.display = 'none';
 
@@ -18,7 +18,7 @@ globalThis.listar = async url => {
         }
     });
 
-    if (respuesta.status === 401) {
+    if (respuesta.status === 401 || respuesta.status === 403) {
         location.href = 'login.html';
         return;
     }

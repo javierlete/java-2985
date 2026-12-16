@@ -9,10 +9,21 @@ export function getToken() {
 }
 
 export function getEmail() {
-	const partes = getToken().split('.');
-	const cabeceraCodificada = partes[1];
-	const cabeceraJson = atob(cabeceraCodificada);
-	const carga = JSON.parse(cabeceraJson);
-	
-	return carga.sub;		
+	return carga().sub;		
+}
+
+export function getNombre() {
+	return carga().nombre;
+}
+
+function carga() {
+    const partes = getToken().split('.');
+    const cargaCodificada= partes[1];
+    const cargaJson = atob(cargaCodificada);
+
+	return JSON.parse(cargaJson);
+}
+
+export function removeToken() {
+	sessionStorage.removeItem(TOKEN);
 }
