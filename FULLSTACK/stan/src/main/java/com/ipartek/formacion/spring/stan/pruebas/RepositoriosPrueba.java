@@ -40,19 +40,21 @@ public class RepositoriosPrueba implements CommandLineRunner {
 
 		rolRepository.saveAll(List.of(admin, user, escritor));
 
-		Usuario javier = Usuario.builder().email("javier@email.net").nombre("Javier").password("{noop}javier").rol(admin).build();
+		Usuario javier = Usuario.builder().email("javier@email.net").nombre("Javier").password("{noop}javier")
+				.rol(admin).build();
 		usuarioRepository.save(javier);
 
-		Usuario miguel = Usuario.builder().email("miguel@email.net").nombre("Miguel").password("{noop}miguel").rol(escritor).build();
+		Usuario miguel = Usuario.builder().email("miguel@email.net").nombre("Miguel").password("{noop}miguel")
+				.rol(escritor).build();
 		usuarioRepository.save(miguel);
 
-		Usuario pepe = Usuario.builder().email("pepe@email.net").nombre("Pepe").password("{noop}pepe").rol(Rol.builder().id(2L).build())
-				.build();
+		Usuario pepe = Usuario.builder().email("pepe@email.net").nombre("Pepe").password("{noop}pepe")
+				.rol(Rol.builder().id(2L).build()).build();
 		usuarioRepository.save(pepe);
 
 		for (int i = 1; i <= 10; i++) {
-			usuarioRepository.save(
-					Usuario.builder().email("usuario" + i + "@email.net").nombre("Usuario Usuariez " + i).password("{noop}usuario" + i).rol(user).build());
+			usuarioRepository.save(Usuario.builder().email("usuario" + i + "@email.net").nombre("Usuario Usuariez " + i)
+					.password("{noop}usuario" + i).rol(user).build());
 		}
 
 		System.out.println("MOSTRANDO USUARIOS");
@@ -67,15 +69,14 @@ public class RepositoriosPrueba implements CommandLineRunner {
 			generoRepository.save(Genero.builder().nombre("genero" + i).build());
 		}
 
-		
 		for (int i = 1; i <= 100; i++) {
 			Set<Genero> generos = new HashSet<>();
-			
+
 			generos.add(Genero.builder().id(new Random().nextLong(1, 10)).build());
 			generos.add(Genero.builder().id(new Random().nextLong(1, 10)).build());
-			
-			juegoRepository.save(Juego.builder().nombre("juego" + i).precio(new BigDecimal(i % 10))
-					.generos(generos).build());
+
+			juegoRepository
+					.save(Juego.builder().nombre("juego" + i).precio(new BigDecimal(i % 10)).generos(generos).build());
 		}
 
 		Page<Juego> pagina = juegoRepository.findAll(PageRequest.of(2, 10, Direction.DESC, "precio"));
@@ -83,14 +84,22 @@ public class RepositoriosPrueba implements CommandLineRunner {
 		for (Juego juego : pagina) {
 			System.out.println(juego);
 		}
-		
+
 		Page<Juego> paginaGenero = juegoRepository.findByGenerosId(3L, PageRequest.of(0, 10, Direction.DESC, "precio"));
-		
+
 		for (Juego juego : paginaGenero) {
 			System.out.println(juego);
 		}
-		
-		
+
+		pepe.getJuegos().add(Juego.builder().id(5L).build());
+		pepe.getJuegos().add(Juego.builder().id(30L).build());
+		pepe.getJuegos().add(Juego.builder().id(75L).build());
+
+		usuarioRepository.save(pepe);
+
+		for (Juego juego : usuarioRepository.buscarJuegosDelUsuarioPorId(pepe.getId())) {
+			System.out.println(juego);
+		}
 	}
 
 }
