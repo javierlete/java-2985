@@ -28,9 +28,12 @@ public class JwtServiceImpl implements JwtService {
 		List<String> authorities = authentication.getAuthorities().stream().map(authority -> authority.getAuthority())
 				.toList();
 
+		UsuarioLogin usuarioLogin = (UsuarioLogin) authentication.getPrincipal();
+		
 		JwtClaimsSet claims = JwtClaimsSet.builder().issuer("stan").subject(authentication.getName())
 				.claim("authorities", authorities)
-				.claim("nombre", ((UsuarioLogin) authentication.getPrincipal()).getNombre()).issuedAt(now)
+				.claim("id", usuarioLogin.getId())
+				.claim("nombre", usuarioLogin.getNombre()).issuedAt(now)
 				.expiresAt(now.plusSeconds(3600)).build();
 
 		JwsHeader header = JwsHeader.with(MacAlgorithm.HS256).build();
