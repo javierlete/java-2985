@@ -8,6 +8,18 @@ export function getToken() {
 	return sessionStorage.getItem(TOKEN);
 }
 
+export function getUsuario() {
+	return {
+		id: getId(),
+		nombre: getNombre(),
+		email: getEmail(),
+	};
+}
+
+export function getId() {
+	return carga().id;
+}
+
 export function getEmail() {
 	return carga().sub;		
 }

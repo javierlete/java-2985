@@ -48,5 +48,5 @@ form.addEventListener('submit', async e => {
 
     console.log(cabecera, carga);
 
-    location.href = 'admin.html';
+    location.href = 'usuario.html';
 });
