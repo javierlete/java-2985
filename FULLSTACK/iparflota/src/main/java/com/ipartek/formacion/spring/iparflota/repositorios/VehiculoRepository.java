@@ -7,5 +7,7 @@ import com.ipartek.formacion.spring.iparflota.entidades.Vehiculo;
 
 @RepositoryRestResource(path = "vehiculos", collectionResourceRel = "vehiculos")
 public interface VehiculoRepository extends JpaRepository<Vehiculo, Long> {
+
+	Iterable<Vehiculo> findByMarcaContains(String texto);
 	
 }

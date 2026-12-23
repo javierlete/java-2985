@@ -23,4 +23,9 @@ public class AnonimoServiceImpl implements AnonimoService {
 		return vehiculoRepository.findAll();
 	}
 
+	@Override
+	public Iterable<Vehiculo> listarPorMarca(String texto) {
+		return vehiculoRepository.findByMarcaContains(texto);
+	}
+
 }
