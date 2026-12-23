@@ -20,4 +20,9 @@ public class VehiculoRestController {
 	public Iterable<Vehiculo> get() {
 		return anonimoService.listarVehiculos(); 
 	}
+	
+	@GetMapping("buscar/marca")
+	public Iterable<Vehiculo> getPorMarca(String texto) {
+		return anonimoService.listarPorMarca(texto);
+	}
 }
