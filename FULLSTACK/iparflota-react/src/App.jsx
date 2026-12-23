@@ -3,14 +3,17 @@ import './App.css'
 
 function App() {
   const [vehiculos, setVehiculos] = useState([]);
+  const [marca, setMarca] = useState('');
 
   useEffect(() => {
     (async () => {
-      const respuesta = await fetch('http://localhost:8080/api/v1/vehiculos');
+      const url = marca ? 'http://localhost:8080/api/v1/vehiculos/buscar/marca?texto=' + marca 
+                        : 'http://localhost:8080/api/v1/vehiculos';
+
+      const respuesta = await fetch(url);
       setVehiculos(await respuesta.json());
     })();
-  }, []);
-
+  }, [marca]);
 
   return (
     <div class="h-100 d-flex flex-column justify-content-between">
@@ -26,6 +29,17 @@ function App() {
                 <a class="nav-link" href="#">Principal</a>
               </li>
             </ul>
+            <form class="navbar-nav mb-2 mb-lg-0">
+              <input name="marca" placeholder="Marca" value={marca} onChange={e => setMarca(e.target.value)} />
+            </form>
+            <form class="navbar-nav ms-auto mb-2 mb-lg-0">
+              <select name="estado">
+                <option value="-1" selected>SIN FILTRO</option>
+                <option value="0">Disponible</option>
+                <option value="1">Alquilado</option>
+                <option value="2">Vendido</option>
+              </select>
+            </form>
           </div>
         </div>
       </nav>
