@@ -35,7 +35,7 @@ function App() {
 
           {vehiculos.map(v => <div class="col">
             <div class="card h-100">
-              <img src={'https://picsum.photos/400/300?' + v.id} class="card-img-top" alt="..." />
+              <img src={`http://localhost:8080/fotos/${v.id}.jpg`} class="card-img-top" alt="..." />
               <div class="card-body">
                 <h5 class="card-title">{v.matricula}</h5>
                 <p class="card-text">{v.marca} {v.modelo}</p>
