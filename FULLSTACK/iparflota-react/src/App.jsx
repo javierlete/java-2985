@@ -1,9 +1,19 @@
 import { useState } from 'react';
 import './App.css'
 import { NavLink, Outlet } from 'react-router';
+import { borrarToken, tokenPayload } from './token';
 
 function App() {
   const [marca, setMarca] = useState('');
+  const [usuario, setUsuario] = useState(() => {
+    const payload = tokenPayload();
+    return payload?.nombre ?? payload?.sub ?? '';
+  });
+
+  function cerrarSesion() {
+    borrarToken();
+    setUsuario('');
+  }
 
   return (
     <div className="h-100 d-flex flex-column justify-content-between">
@@ -31,8 +41,12 @@ function App() {
               </select>
             </form>
             <ul className="navbar-nav ms-auto mb-2 mb-sm-0">
+              <li className="navbar-text">{usuario}</li>
               <li className="nav-item">
-                <NavLink className="nav-link" to="/login">Iniciar sesión</NavLink>
+                {usuario ? 
+                  <a className="nav-link" href="#" onClick={cerrarSesion}>Cerrar sesión</a> :
+                  <NavLink className="nav-link" to="/login">Iniciar sesión</NavLink>
+                }
               </li>
             </ul>
           </div>
@@ -40,7 +54,7 @@ function App() {
       </nav>
 
       <main className="container">
-        <Outlet context={{ marca }} />
+        <Outlet context={{ marca, setUsuario }} />
       </main>
 
       <footer className="p-2 text-bg-dark">

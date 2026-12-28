@@ -1,33 +1,49 @@
+import { useState } from "react";
+import { useOutletContext, useNavigate } from "react-router";
 import { guardarToken, tokenPayload } from "../token";
 
 export function Login() {
-    function login(e) {
+    const { setUsuario } = useOutletContext();
+    const [error, setError] = useState('');
+    const navigate = useNavigate();
+
+    async function login(e) {
         e.preventDefault();
+        setError('');
 
         const form = e.target;
-
         const usuario = {
             username: form.email.value,
             password: form.password.value,
         }
 
-        console.log(usuario);
+        try {
+            const respuesta = await fetch('http://localhost:8080/api/v1/auth/token', {
+                method: 'POST',
+                body: JSON.stringify(usuario),
+                headers: {
+                    'Content-type': 'application/json'
+                }
+            });
 
-        fetch('http://localhost:8080/api/v1/auth/token', {
-            method: 'POST',
-            body: JSON.stringify(usuario),
-            headers: {
-                'Content-type': 'application/json'
+            if (!respuesta.ok) {
+                throw new Error('No se pudo iniciar sesión. Comprueba tus credenciales.');
             }
-        }).then(
-            respuesta => respuesta.json()
-        ).then(
-            objeto => {
-                guardarToken(objeto.token);
 
-                console.log(tokenPayload());
+            const objeto = await respuesta.json();
+            if (!objeto.token) {
+                throw new Error('El servidor no devolvió un token.');
             }
-        );
+
+            guardarToken(objeto.token);
+            const payload = tokenPayload();
+            setUsuario(payload?.nombre ?? payload?.sub ?? '');
+
+            // Redirigir a la página principal después de iniciar sesión con React Router
+            navigate('/');
+        } catch (error) {
+            setError(error instanceof Error ? error.message : 'Error al iniciar sesión.');
+        }
     }
 
     return <form onSubmit={login}>
@@ -45,5 +61,6 @@ export function Login() {
         </div>
 
         <button type="submit" className="btn btn-primary">Iniciar sesión</button>
+        {error && <p role="alert" className="text-danger mt-3">{error}</p>}
     </form>;
 }
