@@ -1,11 +1,14 @@
 package com.ipartek.formacion.spring.iparflota.entidades;
 
+import java.math.BigDecimal;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
@@ -52,5 +55,8 @@ public class Vehiculo {
 	public static enum Estado {
 		DISPONIBLE, ALQUILADO, VENDIDO
 	}
+	
+	@Min(0)
+	private BigDecimal precioVenta;
 
 }
