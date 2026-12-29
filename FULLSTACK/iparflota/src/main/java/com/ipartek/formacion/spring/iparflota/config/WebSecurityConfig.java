@@ -49,6 +49,7 @@ class WebSecurityConfig {
 			.authorizeHttpRequests((requests) -> requests
 				.requestMatchers("/api/v1/admin/**").hasRole("ADMINISTRADOR")
 				.requestMatchers("/api/v1/gestion/**").hasAnyRole("EMPLEADO", "ADMINISTRADOR")
+				.requestMatchers("/api/v1/usuarios/**").hasAnyRole("USUARIO")
 				.anyRequest().permitAll()
 			)
 		    .oauth2ResourceServer(oauth2 ->
