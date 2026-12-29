@@ -4,6 +4,10 @@ export function borrarToken() {
     sessionStorage.removeItem(TOKEN);
 }
 
+export function recuperarToken() {
+    return sessionStorage.getItem(TOKEN);
+}
+
 export function guardarToken(token) {
     sessionStorage.setItem(TOKEN, token);
 }
