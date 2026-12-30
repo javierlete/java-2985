@@ -2,6 +2,7 @@ import { Listado } from "./Outlet/Listado";
 import { Login } from "./Outlet/Login";
 import { createBrowserRouter } from "react-router";
 import App from "./App";
+import { Venta } from "./Outlet/Venta";
 
 export const router = createBrowserRouter([
   {
@@ -15,6 +16,10 @@ export const router = createBrowserRouter([
       {
         path: "login",
         Component: Login,
+      },
+      {
+        path: "venta/:id",
+        Component: Venta,
       },
     ],
   },

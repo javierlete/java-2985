@@ -1,23 +1,27 @@
 import { useEffect, useState } from "react";
-import { useOutletContext } from "react-router";
+import { useNavigate, useOutletContext } from "react-router";
 import api from "../api";
 
 export function Listado() {
     const [vehiculos, setVehiculos] = useState([]);
     const { marca } = useOutletContext();
+    const navigate = useNavigate();
 
     useEffect(() => {
         (async () => {
             const params = { texto: marca };
             const respuesta = await (marca ? api.get('/vehiculos/buscar/marca', { params }) :
-                                      api.get('/vehiculos'));
+                api.get('/vehiculos'));
             setVehiculos(respuesta.data);
         })();
     }, [marca]);
 
     function comprar(idVehiculo) {
         api.post(`/usuarios/vehiculos/${idVehiculo}/comprar`)
-            .then(respuesta => console.log(respuesta.data));
+            .then(respuesta => {
+                console.log(respuesta.data);
+                navigate('/venta/' + respuesta.data.id);
+            });
     }
 
     return <div className="row row-cols-1 row-cols-md-3 g-4">
