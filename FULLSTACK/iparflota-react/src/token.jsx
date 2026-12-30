@@ -1,19 +1,20 @@
 const TOKEN = 'token';
+const ALMACEN = sessionStorage;
 
 export function borrarToken() {
-    sessionStorage.removeItem(TOKEN);
+    ALMACEN.removeItem(TOKEN);
 }
 
 export function recuperarToken() {
-    return sessionStorage.getItem(TOKEN);
+    return ALMACEN.getItem(TOKEN);
 }
 
 export function guardarToken(token) {
-    sessionStorage.setItem(TOKEN, token);
+    ALMACEN.setItem(TOKEN, token);
 }
 
 export function tokenPayload() {
-    const token = sessionStorage.getItem(TOKEN);
+    const token = ALMACEN.getItem(TOKEN);
     if (!token) {
         return null;
     }
