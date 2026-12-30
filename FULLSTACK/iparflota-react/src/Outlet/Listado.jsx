@@ -1,7 +1,5 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useOutletContext } from "react-router";
-import { recuperarToken } from "../token";
-import axios from "axios";
 import api from "../api";
 
 export function Listado() {
