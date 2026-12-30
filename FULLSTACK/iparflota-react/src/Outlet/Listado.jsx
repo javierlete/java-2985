@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import { useOutletContext } from "react-router";
 import { recuperarToken } from "../token";
+import axios from "axios";
+import api from "../api";
 
 export function Listado() {
     const [vehiculos, setVehiculos] = useState([]);
@@ -8,21 +10,16 @@ export function Listado() {
 
     useEffect(() => {
         (async () => {
-            const url = marca ? 'http://localhost:8080/api/v1/vehiculos/buscar/marca?texto=' + marca
-                : 'http://localhost:8080/api/v1/vehiculos';
-
-            const respuesta = await fetch(url);
-            setVehiculos(await respuesta.json());
+            const params = { texto: marca };
+            const respuesta = await (marca ? api.get('/vehiculos/buscar/marca', { params }) :
+                                      api.get('/vehiculos'));
+            setVehiculos(respuesta.data);
         })();
     }, [marca]);
 
     function comprar(idVehiculo) {
-        fetch(`http://localhost:8080/api/v1/usuarios/vehiculos/${idVehiculo}/comprar`, {
-            method: 'POST',
-            headers: {
-                'Authorization': 'Bearer ' + recuperarToken()
-            }
-        }).then(respuesta => respuesta.json()).then(objeto => console.log(objeto));
+        api.post(`/usuarios/vehiculos/${idVehiculo}/comprar`)
+            .then(respuesta => console.log(respuesta.data));
     }
 
     return <div className="row row-cols-1 row-cols-md-3 g-4">

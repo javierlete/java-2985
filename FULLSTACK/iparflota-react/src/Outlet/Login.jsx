@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useOutletContext, useNavigate } from "react-router";
 import { guardarToken, tokenPayload } from "../token";
+import api from "../api";
 
 export function Login() {
     const { setUsuario } = useOutletContext();
@@ -18,19 +19,14 @@ export function Login() {
         }
 
         try {
-            const respuesta = await fetch('http://localhost:8080/api/v1/auth/token', {
-                method: 'POST',
-                body: JSON.stringify(usuario),
-                headers: {
-                    'Content-type': 'application/json'
-                }
-            });
+            const respuesta = await api.post('/auth/token', usuario);
 
-            if (!respuesta.ok) {
+            if (respuesta.status !== 200) {
                 throw new Error('No se pudo iniciar sesión. Comprueba tus credenciales.');
             }
 
-            const objeto = await respuesta.json();
+            const objeto = respuesta.data;
+
             if (!objeto.token) {
                 throw new Error('El servidor no devolvió un token.');
             }
